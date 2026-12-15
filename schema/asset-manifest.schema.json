@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BR-get/schlen-assets/schema/asset-manifest.schema.json",
+  "title": "Schlen Terminal Asset Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "assetSetVersion", "releaseTag", "createdAt", "baseUrl", "licenseNotice", "groups"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "assetSetVersion": { "type": "string", "minLength": 1 },
+    "releaseTag": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "baseUrl": { "type": "string", "format": "uri" },
+    "licenseNotice": { "type": "string", "minLength": 1 },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "engine", "runtimeTargets", "version", "description", "artifacts"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "engine": { "type": "string", "enum": ["qemu", "proot", "agent", "winlator"] },
+          "runtimeTargets": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["PROOT", "QEMU_TCG", "WINDOWS", "ANDROID_ARM64"] }
+          },
+          "version": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "artifacts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "fileName", "url", "sha256", "sizeBytes", "license", "licenseFile", "sourceUrl", "installPath", "description"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "fileName": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+                "url": { "type": "string", "format": "uri" },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "sizeBytes": { "type": "integer", "minimum": 1 },
+                "license": { "type": "string", "minLength": 1 },
+                "licenseFile": { "type": "string", "minLength": 1 },
+                "sourceUrl": { "type": "string", "format": "uri" },
+                "installPath": { "type": "string", "minLength": 1 },
+                "description": { "type": "string" },
+                "dependencies": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
