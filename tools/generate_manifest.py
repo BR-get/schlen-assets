@@ -106,6 +106,7 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
     # newer groups (such as Winlator) are uploaded to the current release tag.
     legacy_base_url = RELEASE_BASE.format(tag="assets-v1")
     legacy_base_url_used = legacy_base_url
+    winlator_base_url = RELEASE_BASE.format(tag="assets-v2")
 
     qemu_guest_files = [
         ("vmlinuz-virt", "GPL-2.0-only", f"{ALPINE_APORTS}/linux-virt", "qemu/vmlinuz-virt", "Alpine linux-virt kernel for the QEMU TCG guest"),
@@ -174,8 +175,21 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
         ("env_vars.json", "LGPL-2.1-or-later", "https://github.com/BR-get/winlator", "winlator/env_vars.json", "Box64 environment metadata used by Winlator"),
     ]
     winlator_runtime = [
-        artifact(root, base_url, "winlator-runtime", name, lic, src, install, desc)
+        artifact(root, winlator_base_url, "winlator-runtime", name, lic, src, install, desc)
         for name, lic, src, install, desc in winlator_files
+    ]
+
+    st_files = [
+        ("rootfs-st.tzst", "Multiple (see THIRD_PARTY_NOTICES.md)", "https://github.com/BR-get/winlator", "rootfs/rootfs.tzst", "Winlator 11.3.0 glibc AArch64 RootFS with ELF interpreter rewritten for top.schlen.terminal"),
+        ("box64-0.4.4-st.tzst", "MIT", "https://github.com/ptitSeb/box64", "rootfs/box64-0.4.4.tzst", "Box64 0.4.4 binary with ELF interpreter rewritten for top.schlen.terminal"),
+        ("container_pattern.tzst", "LGPL-2.1-or-later", "https://github.com/BR-get/winlator-app", "rootfs/container_pattern.tzst", "Base Wine prefix template"),
+        ("common_dlls.json", "LGPL-2.1-or-later", "https://github.com/BR-get/winlator-app", "rootfs/common_dlls.json", "Wine DLL list copied into prefix system32/syswow64"),
+        ("default.box64rc", "MIT", "https://github.com/ptitSeb/box64", "rootfs/default.box64rc", "Default Box64 configuration"),
+        ("env_vars.json", "LGPL-2.1-or-later", "https://github.com/BR-get/winlator", "rootfs/env_vars.json", "Box64 environment metadata used by Winlator"),
+    ]
+    winlator_runtime_st = [
+        artifact(root, base_url, "winlator-runtime-st", name, lic, src, install, desc)
+        for name, lic, src, install, desc in st_files
     ]
 
     return {
@@ -227,6 +241,14 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
                 "description": "Console-only Winlator Windows Runtime: glibc RootFS, Wine 10.10, Box64 0.4.4, Wine prefix template",
                 "artifacts": winlator_runtime,
             },
+            {
+                "id": "winlator-runtime-st",
+                "engine": "winlator",
+                "runtimeTargets": ["WINDOWS", "ANDROID_ARM64"],
+                "version": "winlator-11.3.0-st-box64-0.4.4",
+                "description": "ST-embedded Winlator Console Windows Runtime assets with ELF interpreter rewritten to top.schlen.terminal data path",
+                "artifacts": winlator_runtime_st,
+            },
         ],
     }
 
@@ -235,8 +257,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path, help="staging root containing qemu/, agent-packages/, alpine-extra/, winlator-runtime/")
     parser.add_argument("--out", default=Path("MANIFEST.json"), type=Path)
-    parser.add_argument("--release-tag", default="assets-v2")
-    parser.add_argument("--asset-set-version", default="2026.12.16-assets.2")
+    parser.add_argument("--release-tag", default="assets-v3")
+    parser.add_argument("--asset-set-version", default="2026.12.16-assets.3")
     parser.add_argument("--created-at", default=None)
     args = parser.parse_args()
 

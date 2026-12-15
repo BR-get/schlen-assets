@@ -10,7 +10,8 @@
 | `qemu-guest-extras` | `2026.12.15-assets.1` | 多许可（Alpine 各包） | https://alpinelinux.org/ | Alpine 3.25 minirootfs 与 linux-virt modloop |
 | `agent-packages` | `2026.12.15-assets.1` | FreeHand MIT；OpenCode MIT；Grok Build Apache-2.0；包内 `licenses/` | 见下表 | aarch64 musl Alpine 共享 Agent 包 |
 | `openssh-offline` | `alpine-3.25` | 逐包许可见下表 | Alpine v3.25 `main` aarch64 | Alpine openssh 离线安装包闭包（17 包） |
-| `winlator-runtime` | `winlator-11.3.0-box64-0.4.4` | Winlator LGPL-2.1；Wine LGPL-2.1-or-later；Box64 MIT；glibc/补丁逐文件核对 | `BR-get/winlator` + `BR-get/winlator-app` + ptitSeb/box64 | Console-only Windows Runtime 资产（assetSetVersion `2026.12.16-assets.2`） |
+| `winlator-runtime` | `winlator-11.3.0-box64-0.4.4` | Winlator LGPL-2.1；Wine LGPL-2.1-or-later；Box64 MIT；glibc/补丁逐文件核对 | `BR-get/winlator` + `BR-get/winlator-app` + ptitSeb/box64 | Console-only Windows Runtime 资产（assets-v2） |
+| `winlator-runtime-st` | `winlator-11.3.0-st-box64-0.4.4` | 同上 | 同上 | ST 内嵌版（assets-v3）：rootfs-st.tzst / box64-0.4.4-st.tzst 的 ELF 解释器已由 patchelf 0.19.3 改写为 `/data/data/top.schlen.terminal/files/rootfs/lib/ld-linux-aarch64.so.1` |
 
 ## 2. Agent 共享包
 
