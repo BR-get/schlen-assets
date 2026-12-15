@@ -6,7 +6,7 @@
 
 | 资产组 | 版本 | 许可 | 来源 | 说明 |
 |---|---|---|---|---|
-| `qemu-guest` | `2026.12.15-assets.1` | 多许可（Alpine 各包；内核 `GPL-2.0-only`，rootfs 内逐包清单待导出） | https://alpinelinux.org/ | Alpine 3.25 AArch64 guest 内核、initramfs 与 4 GB 根盘 |
+| `qemu-guest` | `2026.12.15-assets.1` | 多许可（Alpine 各包；内核 `GPL-2.0-only`；已导出 85 个已安装包 / 27 种许可表达式，见 `ALPINE_GUEST_PACKAGES.md`） | https://alpinelinux.org/ | Alpine 3.25 AArch64 guest 内核、initramfs 与 4 GB 根盘 |
 | `qemu-guest-extras` | `2026.12.15-assets.1` | 多许可（Alpine 各包） | https://alpinelinux.org/ | Alpine 3.25 minirootfs 与 linux-virt modloop |
 | `agent-packages` | `2026.12.15-assets.1` | FreeHand MIT；OpenCode MIT；Grok Build Apache-2.0；包内 `licenses/` | 见下表 | aarch64 musl Alpine 共享 Agent 包 |
 | `openssh-offline` | `alpine-3.25` | 逐包许可见下表 | Alpine v3.25 `main` aarch64 | Alpine openssh 离线安装包闭包（17 包） |
@@ -20,7 +20,11 @@
 | OpenCode | `2.5.1` | MIT | https://github.com/anomalyco/opencode | commit `216c0dd36820fe4b43cb978fe9ae2ad36192d111` |
 | Grok Build | `1.0.45` | Apache-2.0 | https://github.com/xai-org/grok-build | commit `2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8` |
 
-包内 `licenses/` 目录随 tar.zst 一并分发；如包内缺失对应许可证文本，将在下一资产版本补齐喵。
+包内 `licenses/` 目录已核对存在并随 tar.zst 分发喵：
+
+- FreeHand：`licenses/FreeHand-LICENSE`、`licenses/FreeHand-THIRD_PARTY_NOTICES.md`；上游 `v0.1.5` tag 对应 commit `50ffa8842478ff61982d1b2b543fe8486412566c`，manifest 已固定该 commit 与 tag喵。
+- OpenCode：`licenses/OpenCode-LICENSE`（MIT）喵。
+- Grok Build：`licenses/GrokBuild-LICENSE`、`licenses/GrokBuild-THIRD-PARTY-NOTICES`喵。
 
 ## 3. Alpine openssh 离线 APK（17 包）
 
@@ -63,8 +67,12 @@ Alpine 包声明的许可标识如下（来自各 APK 的 `.PKGINFO`）：
 
 对应的 LGPL-2.1-or-later 许可证全文位于 `LICENSES/LGPL-2.1-or-later.txt`；Winlator fork 的修改声明与源代码位于 `BR-get/winlator`、`BR-get/winlator-app` 的 `schlen/main` 分支喵。rootfs 内未打包独立 LICENSE 文件，后续需按 `/lib/apk/db/installed` 或上游 Wine/glibc 包逐项补齐版权清单喵。
 
-## 5. 待补充项
+## 5. Alpine guest 逐包许可清单
 
-- 从 QEMU guest rootfs 导出 `/lib/apk/db/installed` 的逐包许可清单并合入下一版本 `THIRD_PARTY_NOTICES.md`。
-- 确认三个 Agent 共享包内 `licenses/` 文件完整；固定 FreeHand 源码 commit/tarball SHA256。
-- 补充 Alpine 各包的源码获取说明与需要的许可证全文喵。
+- 2026-12-16 使用快照模式启动 Alpine guest，导出了 `/lib/apk/db/installed`：共 **85 个包**、**27 种许可表达式**喵。
+- 逐包名称、版本与许可表达式见 [`ALPINE_GUEST_PACKAGES.md`](ALPINE_GUEST_PACKAGES.md)喵。
+
+## 6. 待补充项
+
+- 按 `ALPINE_GUEST_PACKAGES.md` 为 Alpine guest 各包补充源码获取说明与尚缺的许可证全文（当前已附常见许可证文本与 Alpine 官方来源链接）。
+- 验证 FreeHand 0.1.5 包内容与 `v0.1.5` tag 源码的对应构建哈希（commit 已固定，源 tarball SHA256 仍可进一步核对）喵。
