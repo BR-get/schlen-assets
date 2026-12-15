@@ -102,6 +102,10 @@ def artifact(
 
 def build_manifest(root: Path, release_tag: str, asset_set_version: str, created_at: str) -> dict:
     base_url = RELEASE_BASE.format(tag=release_tag)
+    # The first 29 runtime artifacts stay hosted in the published assets-v1 release;
+    # newer groups (such as Winlator) are uploaded to the current release tag.
+    legacy_base_url = RELEASE_BASE.format(tag="assets-v1")
+    legacy_base_url_used = legacy_base_url
 
     qemu_guest_files = [
         ("vmlinuz-virt", "GPL-2.0-only", f"{ALPINE_APORTS}/linux-virt", "qemu/vmlinuz-virt", "Alpine linux-virt kernel for the QEMU TCG guest"),
@@ -110,7 +114,7 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
         ("config-virt", "GPL-2.0-only", f"{ALPINE_APORTS}/linux-virt", "qemu/config-virt", "Alpine linux-virt kernel configuration"),
     ]
     qemu_guest = [
-        artifact(root, base_url, "qemu/guest", name, lic, src, install, desc)
+        artifact(root, legacy_base_url_used, "qemu/guest", name, lic, src, install, desc)
         for name, lic, src, install, desc in qemu_guest_files
     ]
 
@@ -119,7 +123,7 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
         ("modloop-virt", "GPL-2.0-only", f"{ALPINE_APORTS}/linux-virt", "qemu/guest-extras/modloop-virt", "Alpine linux-virt module loop image"),
     ]
     qemu_extras = [
-        artifact(root, base_url, "qemu/guest-extras", name, lic, src, install, desc)
+        artifact(root, legacy_base_url_used, "qemu/guest-extras", name, lic, src, install, desc)
         for name, lic, src, install, desc in qemu_extras_files
     ]
 
@@ -133,7 +137,7 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
     ]
     agent_packages = [
         artifact(
-            root, base_url, "agent-packages", name, lic, src,
+            root, legacy_base_url_used, "agent-packages", name, lic, src,
             f"agent-packages/{name}", desc,
             artifact_id=f"{pkg}:{name}", dependencies=deps,
         )
@@ -152,7 +156,7 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
         pkg = package_name(name)
         openssh_artifacts.append(
             artifact(
-                root, base_url, "alpine-extra/openssh", name,
+                root, legacy_base_url_used, "alpine-extra/openssh", name,
                 OPENSSH_PACKAGES[name],
                 ALPINE_PACKAGE_BASE + pkg,
                 f"openssh/{name}",
@@ -160,6 +164,19 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
                 artifact_id=f"openssh:{name}",
             )
         )
+
+    winlator_files = [
+        ("rootfs.tzst", "Multiple (see THIRD_PARTY_NOTICES.md)", "https://github.com/BR-get/winlator", "winlator/rootfs.tzst", "Winlator 11.3.0 glibc AArch64 RootFS with Wine 10.10 at /opt/wine"),
+        ("box64-0.4.4.tzst", "MIT", "https://github.com/ptitSeb/box64", "winlator/box64-0.4.4.tzst", "Box64 0.4.4 binary for aarch64"),
+        ("container_pattern.tzst", "LGPL-2.1-or-later", "https://github.com/BR-get/winlator-app", "winlator/container_pattern.tzst", "Base Wine prefix template"),
+        ("common_dlls.json", "LGPL-2.1-or-later", "https://github.com/BR-get/winlator-app", "winlator/common_dlls.json", "Wine DLL list copied into prefix system32/syswow64"),
+        ("default.box64rc", "MIT", "https://github.com/ptitSeb/box64", "winlator/default.box64rc", "Default Box64 configuration"),
+        ("env_vars.json", "LGPL-2.1-or-later", "https://github.com/BR-get/winlator", "winlator/env_vars.json", "Box64 environment metadata used by Winlator"),
+    ]
+    winlator_runtime = [
+        artifact(root, base_url, "winlator-runtime", name, lic, src, install, desc)
+        for name, lic, src, install, desc in winlator_files
+    ]
 
     return {
         "schemaVersion": 1,
@@ -202,16 +219,24 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
                 "description": "Offline Alpine 3.25 APK closure for OpenSSH provisioning inside PRoot",
                 "artifacts": openssh_artifacts,
             },
+            {
+                "id": "winlator-runtime",
+                "engine": "winlator",
+                "runtimeTargets": ["WINDOWS", "ANDROID_ARM64"],
+                "version": "winlator-11.3.0-box64-0.4.4",
+                "description": "Console-only Winlator Windows Runtime: glibc RootFS, Wine 10.10, Box64 0.4.4, Wine prefix template",
+                "artifacts": winlator_runtime,
+            },
         ],
     }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", required=True, type=Path, help="staging root containing qemu/, agent-packages/, alpine-extra/")
+    parser.add_argument("--root", required=True, type=Path, help="staging root containing qemu/, agent-packages/, alpine-extra/, winlator-runtime/")
     parser.add_argument("--out", default=Path("MANIFEST.json"), type=Path)
-    parser.add_argument("--release-tag", default="assets-v1")
-    parser.add_argument("--asset-set-version", default="2026.12.15-assets.1")
+    parser.add_argument("--release-tag", default="assets-v2")
+    parser.add_argument("--asset-set-version", default="2026.12.16-assets.2")
     parser.add_argument("--created-at", default=None)
     args = parser.parse_args()
 

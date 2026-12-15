@@ -10,6 +10,7 @@
 | `qemu-guest-extras` | `2026.12.15-assets.1` | 多许可（Alpine 各包） | https://alpinelinux.org/ | Alpine 3.25 minirootfs 与 linux-virt modloop |
 | `agent-packages` | `2026.12.15-assets.1` | FreeHand MIT；OpenCode MIT；Grok Build Apache-2.0；包内 `licenses/` | 见下表 | aarch64 musl Alpine 共享 Agent 包 |
 | `openssh-offline` | `alpine-3.25` | 逐包许可见下表 | Alpine v3.25 `main` aarch64 | Alpine openssh 离线安装包闭包（17 包） |
+| `winlator-runtime` | `winlator-11.3.0-box64-0.4.4` | Winlator LGPL-2.1；Wine LGPL-2.1-or-later；Box64 MIT；glibc/补丁逐文件核对 | `BR-get/winlator` + `BR-get/winlator-app` + ptitSeb/box64 | Console-only Windows Runtime 资产（assetSetVersion `2026.12.16-assets.2`） |
 
 ## 2. Agent 共享包
 
@@ -47,7 +48,22 @@ Alpine 包声明的许可标识如下（来自各 APK 的 `.PKGINFO`）：
 
 `SSH-OpenSSH` 为 OpenSSH 自定义许可文本，见 [OpenSSH LICENCE](https://github.com/openssh/openssh-portable/blob/master/LICENCE)；其余常见许可证全文见 `LICENSES/` 喵。
 
-## 4. 待补充项
+## 4. Winlator Windows Runtime 资产（assets-v2）
+
+`winlator-runtime` 组基于 Winlator `v11.3.0` 与 `BR-get/winlator-app` 的 Console-only 裁剪分支：
+
+| 文件 | 来源/版本 | 许可 | 源码/说明 |
+|---|---|---|---|
+| `rootfs.tzst` | Winlator v11.3.0 RootFS（Wine 10.10，glibc AArch64 + Termux Pacman glibc patches） | Wine `LGPL-2.1-or-later`；glibc 与补丁 `LGPL-2.1-or-later`/`GPL` 等，逐文件核对中 | https://github.com/BR-get/winlator ; https://www.winehq.org/ ; https://github.com/termux-pacman/glibc-packages |
+| `box64-0.4.4.tzst` | Box64 `0.4.4` | MIT（见 `LICENSES/MIT.txt`） | https://github.com/ptitSeb/box64 |
+| `container_pattern.tzst` | Winlator v11.3.0 Wine prefix 模板 | LGPL-2.1-or-later（Winlator） | https://github.com/BR-get/winlator-app |
+| `common_dlls.json` | Winlator v11.3.0 DLL 复制列表 | LGPL-2.1-or-later（Winlator） | https://github.com/BR-get/winlator-app |
+| `default.box64rc` | Box64 / Winlator 默认配置 | MIT（Box64） | https://github.com/BR-get/winlator |
+| `env_vars.json` | Winlator Box64 环境元数据 | LGPL-2.1-or-later（Winlator） | https://github.com/BR-get/winlator |
+
+对应的 LGPL-2.1-or-later 许可证全文位于 `LICENSES/LGPL-2.1-or-later.txt`；Winlator fork 的修改声明与源代码位于 `BR-get/winlator`、`BR-get/winlator-app` 的 `schlen/main` 分支喵。rootfs 内未打包独立 LICENSE 文件，后续需按 `/lib/apk/db/installed` 或上游 Wine/glibc 包逐项补齐版权清单喵。
+
+## 5. 待补充项
 
 - 从 QEMU guest rootfs 导出 `/lib/apk/db/installed` 的逐包许可清单并合入下一版本 `THIRD_PARTY_NOTICES.md`。
 - 确认三个 Agent 共享包内 `licenses/` 文件完整；固定 FreeHand 源码 commit/tarball SHA256。

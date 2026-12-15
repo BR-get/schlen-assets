@@ -1,11 +1,8 @@
-# Schlen Assets — 2026.12.15 (`assets-v1`)
+# Schlen Assets — 2026.12.16 (`assets-v2`)
 
-首版运行时资产集，assetSetVersion `2026.12.15-assets.1`喵。
+新增 Console-only Winlator Windows Runtime 资产组，assetSetVersion `2026.12.16-assets.2`喵。
 
-- `MANIFEST.json`：4 个资产组、29 个 artifact 的 SHA256、大小、许可证与来源喵。
-- `qemu-guest`：Alpine AArch64 guest kernel/initramfs/4 GB qcow2/config喵。
-- `qemu-guest-extras`：Alpine minirootfs 与 modloop喵。
-- `agent-packages`：FreeHand 0.1.5、OpenCode 2.5.1、Grok Build 1.0.45 共享包与 manifest喵。
-- `openssh-offline`：Alpine 3.25 openssh 离线 APK 闭包（17 包）喵。
-
-许可证与来源见 `THIRD_PARTY_NOTICES.md` 与 `LICENSES/`喵。
+- `winlator-runtime`：`rootfs.tzst`（Wine 10.10 glibc AArch64 RootFS）、`box64-0.4.4.tzst`、`container_pattern.tzst`、`common_dlls.json`、`default.box64rc`、`env_vars.json`喵。
+- 原有 `qemu-guest`、`qemu-guest-extras`、`agent-packages`、`openssh-offline` 的 artifact URL 继续指向 `assets-v1`，无需重复下载喵。
+- `MANIFEST.json` 更新为 5 个资产组 / 35 个 artifact，附 SHA256 与许可证/来源喵。
+- 许可证与来源见 `THIRD_PARTY_NOTICES.md` 与 `LICENSES/`喵。

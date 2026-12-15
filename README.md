@@ -4,8 +4,8 @@ Schlen Terminal 的版本化运行时资产仓库。APK 只携带 native 可执�
 
 ## 当前资产集
 
-- `assetSetVersion`: `2026.12.15-assets.1`
-- Release tag: `assets-v1`
+- `assetSetVersion`: `2026.12.16-assets.2`
+- Release tag: `assets-v2`（新增 Winlator 资产组；原有 4 组 artifact 继续使用 `assets-v1` URL）
 - Manifest: [`MANIFEST.json`](MANIFEST.json)
 - Schema: [`schema/asset-manifest.schema.json`](schema/asset-manifest.schema.json)
 - 第三方声明: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
@@ -16,12 +16,13 @@ Schlen Terminal 的版本化运行时资产仓库。APK 只携带 native 可执�
 | `qemu-guest-extras` | Alpine minirootfs、`modloop-virt` | QEMU TCG / 维护 |
 | `agent-packages` | FreeHand、OpenCode、Grok Build 共享包与 manifest | PRoot / QEMU TCG |
 | `openssh-offline` | Alpine 3.25 openssh 离线 APK 闭包（17 包） | PRoot |
+| `winlator-runtime` | `rootfs.tzst`、`box64-0.4.4.tzst`、`container_pattern.tzst`、`common_dlls.json`、`default.box64rc`、`env_vars.json` | Winlator Console Windows Runtime |
 
 ## 生成与发布
 
 ```powershell
-python tools/generate_manifest.py --root G:\project\schlen-repos\schlen-assets-staging --out MANIFEST.json --release-tag assets-v1 --asset-set-version 2026.12.15-assets.1
-gh release create assets-v1 --repo BR-get/schlen-assets --title "Schlen Assets 2026.12.15" --notes-file RELEASE_NOTES.md <staging files...>
+python tools/generate_manifest.py --root G:\project\schlen-repos\schlen-assets-staging --out MANIFEST.json --release-tag assets-v2 --asset-set-version 2026.12.16-assets.2
+gh release create assets-v2 --repo BR-get/schlen-assets --title "Schlen Assets 2026.12.16" --notes-file RELEASE_NOTES.md <winlator-runtime files...>
 ```
 
 下载 URL 规则：
