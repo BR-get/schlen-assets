@@ -5,6 +5,7 @@
   "createdAt": "2026-12-15T00:00:00Z",
   "baseUrl": "https://github.com/BR-get/schlen-assets/releases/download/assets-v1/",
   "licenseNotice": "THIRD_PARTY_NOTICES.md",
+  "mirrorPrefixes": [],
   "groups": [
     {
       "id": "qemu-guest",

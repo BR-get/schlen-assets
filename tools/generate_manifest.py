@@ -168,6 +168,7 @@ def build_manifest(root: Path, release_tag: str, asset_set_version: str, created
         "createdAt": created_at,
         "baseUrl": base_url,
         "licenseNotice": NOTICE_FILE,
+        "mirrorPrefixes": [],
         "groups": [
             {
                 "id": "qemu-guest",

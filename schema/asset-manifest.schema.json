@@ -11,6 +11,11 @@
     "createdAt": { "type": "string", "format": "date-time" },
     "baseUrl": { "type": "string", "format": "uri" },
     "licenseNotice": { "type": "string", "minLength": 1 },
+    "mirrorPrefixes": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri", "pattern": "^https://" },
+      "description": "Optional HTTPS mirror prefixes prepended to artifact URLs; SHA256 verification still applies."
+    },
     "groups": {
       "type": "array",
       "minItems": 1,
