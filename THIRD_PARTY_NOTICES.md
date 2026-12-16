@@ -23,7 +23,7 @@
 
 包内 `licenses/` 目录已核对存在并随 tar.zst 分发喵：
 
-- FreeHand：`licenses/FreeHand-LICENSE`、`licenses/FreeHand-THIRD_PARTY_NOTICES.md`；上游 `v0.1.5` tag 对应 commit `50ffa8842478ff61982d1b2b543fe8486412566c`，manifest 已固定该 commit 与 tag喵。
+- FreeHand：`licenses/FreeHand-LICENSE`、`licenses/FreeHand-THIRD_PARTY_NOTICES.md`；上游 `v0.1.5` tag 对应 commit `50ffa8842478ff61982d1b2b543fe8486412566c`，构建源包 `freehand-main.zip` SHA256 `e533766c822e279bd0e57641665950f751fbfb619104f919249abd31fe357138`，manifest 已固定该 commit 与 tag喵。
 - OpenCode：`licenses/OpenCode-LICENSE`（MIT）喵。
 - Grok Build：`licenses/GrokBuild-LICENSE`、`licenses/GrokBuild-THIRD-PARTY-NOTICES`喵。
 
@@ -75,5 +75,5 @@ Alpine 包声明的许可标识如下（来自各 APK 的 `.PKGINFO`）：
 
 ## 6. 待补充项
 
-- 按 `ALPINE_GUEST_PACKAGES.md` 为 Alpine guest 各包补充源码获取说明与尚缺的许可证全文（当前已附常见许可证文本与 Alpine 官方来源链接）。
+- 按 `ALPINE_GUEST_PACKAGES.md` 为 Alpine guest 各包补充源码获取说明与尚缺的许可证全文：Alpine 源码可按 `https://git.alpinelinux.org/aports/tree/main/<package>` 或 `community/<package>` 获取，当前已附常见许可证文本与 Alpine 官方包页面链接喵。
 - 验证 FreeHand 0.1.5 包内容与 `v0.1.5` tag 源码的对应构建哈希（commit 已固定，源 tarball SHA256 仍可进一步核对）喵。
